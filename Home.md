@@ -1,22 +1,60 @@
 Welcome to the Hesiod wiki!
 
-# Classes
+# Node graph classes
 
 ```mermaid
 classDiagram
-    
+    class Tree {
+        + std::string id
+        - std::map<...> nodes_map
+        + update()
+    }
+    class ViewTree {
+        + render_node_editor()
+    }
+    class Node {
+        + std::string id
+        + int hash_id
+        # std::string node_type
+        - std::map<...> ports
+    }
+    class Port {
+        + std::string id
+        + int hash_id
+    }
+
+    class ControlNode {
+        - std::map<...> attr
+    }
+    class Filter {
+        + compute()
+    }
+    class Gradient {
+        + compute()
+    }
+
+
+    Node "1" *-- "*" Port
+
     Node <|-- ControlNode
     ControlNode "1" *-- "*" Attribute
     
+    Attribute <|-- BoolAttribute
+    Attribute <|-- FloatAttribute
+
     Tree <|-- ControlTree
     ControlTree <-- ViewTree
     Tree "1" *-- "*" Node
 
+    ControlNode <|-- Gradient
     ControlNode <|-- Filter
     Filter <|-- Clamp
     Filter <|-- Remap
 
     ControlNode <|-- ViewNode
+
+    ViewNode <-- ViewGradient
+    Gradient <-- ViewGradient
 
     ViewNode <|-- ViewClamp
     Clamp <|-- ViewClamp
@@ -26,17 +64,22 @@ classDiagram
 
     style Tree fill:#f9f
     style Node fill:#f9f
+    style Port fill:#f9f
 
     style ControlTree fill:#aff
     style ControlNode fill:#aff
     style Filter fill:#aff
     style Clamp fill:#aff
+    style Gradient fill:#aff
     style Remap fill:#aff
     
     style ViewTree fill:#ffa
     style ViewNode fill:#ffa
     style ViewClamp fill:#ffa
+    style ViewGradient fill:#ffa
     style ViewRemap fill:#ffa
     
     style Attribute fill:#ddd
+    style BoolAttribute fill:#ddd
+    style FloatAttribute fill:#ddd
 ```
