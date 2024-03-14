@@ -32,7 +32,14 @@ classDiagram
     class Gradient {
         + compute()
     }
-
+    class LinkInfos {
+%%        + std::string node_id_from
+%%        + std::string port_id_from
+%%        + int         port_hash_id_from
+%%        + std::string node_id_to
+%%        + std::string port_id_to
+%%        + int         port_hash_id_to
+    }
 
     Node "1" *-- "*" Port
 
@@ -43,8 +50,10 @@ classDiagram
     Attribute <|-- FloatAttribute
 
     Tree <|-- ControlTree
-    ControlTree <-- ViewTree
     Tree "1" *-- "*" Node
+
+    ControlTree <-- ViewTree
+    ViewTree "1" *-- "*" LinkInfos
 
     ControlNode <|-- Gradient
     ControlNode <|-- Filter
@@ -75,6 +84,7 @@ classDiagram
     
     style ViewTree fill:#ffa
     style ViewNode fill:#ffa
+    style LinkInfos fill:#ffa
     style ViewClamp fill:#ffa
     style ViewGradient fill:#ffa
     style ViewRemap fill:#ffa
