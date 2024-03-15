@@ -1,1 +1,2 @@
-[Class organization](Class-organization)
+* [Repository structure](Repository-structure)
+* [Class organization](Class-organization)
