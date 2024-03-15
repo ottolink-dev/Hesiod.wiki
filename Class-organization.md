@@ -27,9 +27,9 @@ classDiagram
     class Filter {
         + compute()
     }
-    class Gradient {
-        + compute()
-    }
+%%    class Gradient {
+%%        + compute()
+%%    }
     class LinkInfos {
 %%        + std::string node_id_from
 %%        + std::string port_id_from
@@ -53,15 +53,15 @@ classDiagram
     ControlTree <-- ViewTree
     ViewTree "1" *-- "*" LinkInfos
 
-    ControlNode <|-- Gradient
+%%    ControlNode <|-- Gradient
     ControlNode <|-- Filter
     Filter <|-- Clamp
     Filter <|-- Remap
 
     ControlNode <|-- ViewNode
 
-    ViewNode <-- ViewGradient
-    Gradient <-- ViewGradient
+%%    ViewNode <-- ViewGradient
+%%    Gradient <-- ViewGradient
 
     ViewNode <|-- ViewClamp
     Clamp <|-- ViewClamp
