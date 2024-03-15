@@ -1,3 +1,19 @@
+# Namespace(s)
+
+```mermaid
+flowchart LR
+    git-hmap(["otto-link/HighMap"]) --> hmap
+
+    git-gnode(["otto-link/GNode"]) --> gnode
+    
+    git-hesiod(["otto-link/Hesiod"]) --> hesiod
+    hesiod --> attribute
+    hesiod --> serialization
+    hesiod --> cnode
+    hesiod --> vnode
+    hesiod --> gui
+```
+
 # Node graph classes
 
 ```mermaid
