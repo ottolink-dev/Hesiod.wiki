@@ -106,3 +106,16 @@ classDiagram
     style BoolAttribute fill:#ddd
     style FloatAttribute fill:#ddd
 ```
+
+# Window system
+
+```mermaid
+classDiagram
+    MainWindow <|-- Window
+    MainWindow "1" *-- "1" WindowManager
+
+    Window <|-- NodeEditor
+    Window <|-- NodeList
+    Window <|-- Viewer2D    
+    Window <|-- Viewer3D
+```
