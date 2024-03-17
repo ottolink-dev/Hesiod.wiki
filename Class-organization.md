@@ -24,7 +24,6 @@ classDiagram
         + update()
     }
     class ViewTree {
-        + render_node_editor()
     }
     class Node {
         + std::string id
