@@ -111,9 +111,10 @@ classDiagram
 
 ```mermaid
 classDiagram
-    MainWindow <|-- Window
+    MainWindow
     MainWindow "1" *-- "1" WindowManager
 
+    WindowManager "1" *-- "*" Window
     Window <|-- NodeEditor
     Window <|-- NodeList
     Window <|-- Viewer2D    
