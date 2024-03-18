@@ -7,11 +7,11 @@ flowchart LR
     git-gnode(["otto-link/GNode"]) --> gnode
     
     git-hesiod(["otto-link/Hesiod"]) --> hesiod
-    hesiod --> gui
+    hesiod --> serialization
     hesiod --> cnode
     hesiod --> attribute
     hesiod --> vnode
-    hesiod --> serialization
+    hesiod --> gui
 ```
 
 # Node graph classes
@@ -117,6 +117,7 @@ classDiagram
     WindowManager "1" *-- "*" Window
     Window <|-- NodeEditor
     Window <|-- NodeList
+    Window <|-- NodeSettings
     Window <|-- Viewer2D    
     Window <|-- Viewer3D
 ```
