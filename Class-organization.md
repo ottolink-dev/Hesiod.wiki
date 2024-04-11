@@ -21,19 +21,25 @@ flowchart LR
 title: QtNodes-based
 ---
 classDiagram
-    class NodeDelegateModel["QtNodes::NodeDelegateModel"] {
-        - std::shared_ptr<NodeDelegateModelRegistry> _registry;
-        - std::unordered_map<NodeId, std::unique_ptr<NodeDelegateModel>> _models;
+    class NodeDelegateModel["QtNodes::NodeDelegateModel"]
+
+    class DataFlowGraphModel["QtNodes::DataFlowGraphModel"] {
+        - std::shared_ptr<NodeDelegateModelRegistry> _registry
+        - std::unordered_map<NodeId, std::unique_ptr<NodeDelegateModel>> _models
     }
 
-    class DataFlowGraphModel["QtNodes::DataFlowGraphModel"]
-
     class DataFlowGraphicsScene["QtNodes::DataFlowGraphicsScene"]
+
+    class NodeEditorWidget {
+        - std::unique_ptr<hesiod::HsdDataFlowGraphModel> model
+        - std::unique_ptr<QtNodes::DataFlowGraphicsScene> scene
+    }
 
     QMainWindow <|-- MainWindow
     MainWindow "1" *-- "1" ModelConfig
     MainWindow "1" *-- "1" Viewer2dWidget
     MainWindow "1" *-- "1" Viewer3dWidget
+    MainWindow "1" *-- "1" NodeSettingsWidget
     MainWindow "1" *-- "1" NodeEditorWidget
 
     %% QWidget <|-- Viewer2dWidget
@@ -50,7 +56,9 @@ classDiagram
     DataFlowGraphModel "1" *-- "*" NodeDelegateModel
     %% AbstractGraphModel <-- DataFlowGraphModel
 
-    DataFlowGraphicsScene "1" *-- "1" DataFlowGraphModel
+    DataFlowGraphicsScene "1" o-- "1" DataFlowGraphModel
+
+
 
     NodeDelegateModel <|-- BaseNode
     BaseNode <|-- NoiseFbm
