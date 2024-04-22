@@ -1,7 +1,7 @@
 # Namespace(s)
 
 
-# Node graph classes
+# Class structure
 
 ```mermaid
 ---
