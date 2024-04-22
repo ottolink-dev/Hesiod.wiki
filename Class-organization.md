@@ -18,16 +18,20 @@ classDiagram
     class DataFlowGraphicsScene["QtNodes::DataFlowGraphicsScene"]
 
     class NodeEditorWidget {
+        + std::string graph_id
         - std::unique_ptr<hesiod::HsdDataFlowGraphModel> model
         - std::unique_ptr<QtNodes::DataFlowGraphicsScene> scene
     }
 
+    NodeEditorWidget "1" *-- "1" ModelConfig
+    NodeEditorWidget "1" *-- "1" Viewer2dWidget
+    NodeEditorWidget "1" *-- "1" Viewer3dWidget
+    NodeEditorWidget "1" *-- "1" NodeSettingsWidget
+    NodeEditorWidget "1" *-- "1" DataFlowGraphicsScene
+    NodeEditorWidget "1" *-- "1" HsdDataFlowGraphModel
+
     QMainWindow <|-- MainWindow
-    MainWindow "1" *-- "1" ModelConfig
-    MainWindow "1" *-- "1" Viewer2dWidget
-    MainWindow "1" *-- "1" Viewer3dWidget
-    MainWindow "1" *-- "1" NodeSettingsWidget
-    MainWindow "1" *-- "1" NodeEditorWidget
+    MainWindow "1" *-- "n" NodeEditorWidget
 
     %% QWidget <|-- Viewer2dWidget
 
@@ -37,13 +41,11 @@ classDiagram
 
     %% QWidget <|-- NodeEditorWidget
 
-    NodeEditorWidget "1" *-- "1" HsdDataFlowGraphModel
-    NodeEditorWidget "1" *-- "1" DataFlowGraphicsScene
     DataFlowGraphModel <|-- HsdDataFlowGraphModel
     DataFlowGraphModel "1" *-- "*" NodeDelegateModel
     %% AbstractGraphModel <-- DataFlowGraphModel
 
-    DataFlowGraphicsScene "1" o-- "1" DataFlowGraphModel
+    %%DataFlowGraphicsScene "1" o-- "1" DataFlowGraphModel
 
 
 
@@ -53,6 +55,17 @@ classDiagram
 
     %% BaseNode "1" *-- "1" Preview
     %% BaseNode "1" *-- "1" QMenu
+
+
+    %% --- QtNodes colors
+
+    style DataFlowGraphModel fill:#f9f
+    style NodeDelegateModel fill:#f9f
+    style DataFlowGraphicsScene fill:#f9f
+
+    %% --- Qt colors
+
+    style QMainWindow fill: #41CD52
 ```
 
 # Former ImGui-based version
