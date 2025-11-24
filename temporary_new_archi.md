@@ -18,7 +18,7 @@ OK  │       ├── bake_config_dialog.hpp
 OK  │       ├── coord_frame_widget.hpp
     │       ├── custom_qmenu.hpp
 OK  │       ├── data_preview.hpp
-    │       ├── documentation_popup.hpp
+OK  │       ├── documentation_popup.hpp
 OK  │       ├── flatten_config_dialog.hpp
     │       ├── graph_config_dialog.hpp
     │       ├── graph_manager_widget.hpp
