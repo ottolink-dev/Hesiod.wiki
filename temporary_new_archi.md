@@ -14,7 +14,7 @@ Hesiod/include/
 OK  │   ├── project_ui.hpp
     │   └── widgets
 OK  │       ├── app_settings_window.hpp
-    │       ├── bake_config_dialog.hpp
+OK  │       ├── bake_config_dialog.hpp
 OK  │       ├── coord_frame_widget.hpp
     │       ├── custom_qmenu.hpp
     │       ├── data_preview.hpp
