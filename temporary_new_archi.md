@@ -26,6 +26,7 @@ OK  │       ├── coord_frame_widget.hpp
     │       ├── graph_tabs_widget.hpp
     │       ├── gui_utils.hpp
     │       ├── main_window.hpp
+OK  │       ├── node_attributes_widget.hpp
 OK  │       ├── node_info_dialog.hpp
     │       ├── node_settings_widget.hpp
     │       ├── node_widget.hpp
