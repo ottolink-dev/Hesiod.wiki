@@ -51,7 +51,6 @@ OK  │           └── viewer_node_param.hpp
         │   ├── graph_manager.hpp
         │   └── graph_node.hpp
         ├── nodes
-        │   ├── base_node_gui.hpp
 OK      │   ├── base_node.hpp
         │   ├── broadcast_node.hpp
         │   ├── node_factory.hpp
