@@ -19,7 +19,7 @@ OK  │       ├── coord_frame_widget.hpp
     │       ├── custom_qmenu.hpp
     │       ├── data_preview.hpp
     │       ├── documentation_popup.hpp
-    │       ├── flatten_config_dialog.hpp
+OK  │       ├── flatten_config_dialog.hpp
     │       ├── graph_config_dialog.hpp
     │       ├── graph_manager_widget.hpp
     │       ├── graph_node_widget.hpp
