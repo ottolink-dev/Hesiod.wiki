@@ -20,7 +20,7 @@ OK  │       ├── coord_frame_widget.hpp
 OK  │       ├── data_preview.hpp
 OK  │       ├── documentation_popup.hpp
 OK  │       ├── flatten_config_dialog.hpp
-    │       ├── graph_config_dialog.hpp
+OK  │       ├── graph_config_dialog.hpp
     │       ├── graph_manager_widget.hpp
     │       ├── graph_node_widget.hpp
     │       ├── graph_tabs_widget.hpp
