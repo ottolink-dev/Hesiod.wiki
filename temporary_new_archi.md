@@ -30,9 +30,9 @@ OK  │       ├── node_attributes_widget.hpp
 OK  │       ├── node_info_dialog.hpp
     │       ├── node_settings_widget.hpp
     │       ├── node_widget.hpp
-    │       ├── select_string_dialog.hpp
-    │       ├── string_input_dialog.hpp
-    │       ├── tool_tip_blocker.hpp
+OK  │       ├── select_string_dialog.hpp
+OK  │       ├── string_input_dialog.hpp
+OK  │       ├── tool_tip_blocker.hpp
     │       └── viewers
     │           ├── render_helpers.hpp
     │           ├── viewer_3d.hpp
